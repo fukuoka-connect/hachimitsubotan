@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ハチミツボタン | 志免町の古民家カフェ＆雑貨</title>
+<meta name="description" content="福岡県糟屋郡志免町で2009年から愛される古民家カフェ。和食修行の店主が手がけるスペシャルプレートと、おとぎの国のようなインテリア。手作り雑貨も。">
+<meta property="og:title" content="ハチミツボタン | 志免町の古民家カフェ＆雑貨">
+<meta property="og:description" content="志免町の路地裏に、絵本みたいなカフェがあるのを知っていますか？">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fukuoka-connect.github.io/hachimitsubotan/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Klee+One:wght@400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --honey: #E8A931;
+  --honey-light: #F5D780;
+  --brown: #5C3D2E;
+  --brown-dark: #3A251A;
+  --milk: #FFF9F0;
+  --milk-warm: #FFF3E0;
+  --cream: #F7EDE2;
+  --accent: #D4763C;
+  --text: #3A251A;
+  --text-light: #7A6555;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Klee One', cursive;
+  color: var(--text);
+  background: var(--milk);
+  overflow-x: hidden;
+  line-height: 1.9;
+  font-size: 16px;
+}
+
+a { color: var(--brown); text-decoration: none; transition: opacity 0.3s; }
+a:hover { opacity: 0.7; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+/* ===== NAV ===== */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px 24px;
+  background: rgba(255,249,240,0.92);
+  backdrop-filter: blur(8px);
+}
+.nav-logo {
+  font-family: 'Dela Gothic One', sans-serif;
+  font-size: 18px;
+  color: var(--honey);
+  letter-spacing: 0.05em;
+}
+.nav-cta {
+  display: inline-block;
+  padding: 8px 20px;
+  background: var(--honey);
+  color: #fff;
+  border-radius: 50px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 120px 24px 80px;
+  overflow: hidden;
+}
+.hero::before {
+  content: '絵本';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Dela Gothic One', sans-serif;
+  font-size: clamp(180px, 30vw, 400px);
+  color: var(--honey);
+  opacity: 0.03;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.hero-catch {
+  font-size: clamp(22px, 5vw, 36px);
+  line-height: 2;
+  letter-spacing: 0.12em;
+  color: var(--brown);
+  max-width: 600px;
+}
+.hero-sub {
+  margin-top: 24px;
+  font-size: 14px;
+  color: var(--text-light);
+  letter-spacing: 0.08em;
+}
+
+/* ===== SCALLOP DIVIDER ===== */
+.scallop {
+  height: 40px;
+  background: var(--milk);
+  position: relative;
+}
+.scallop::after {
+  content: '';
+  position: absolute;
+  bottom: -20px; left: -10%;
+  width: 120%;
+  height: 40px;
+  background:
+    radial-gradient(circle at 20px 0, var(--milk) 20px, transparent 20px);
+  background-size: 40px 40px;
+  background-position: 0 0;
+}
+
+/* ===== SECTIONS COMMON ===== */
+section { position: relative; }
+
+.section-spacer-lg { padding-top: 280px; }
+.section-spacer-md { padding-top: 220px; }
+.section-spacer-sm { padding-top: 180px; }
+
+.container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+
+/* ===== 世界観 ===== */
+.world {
+  background: var(--cream);
+  padding: 80px 0 120px;
+  overflow: hidden;
+}
+.world-inner {
+  max-width: 1100px; margin: 0 auto; padding: 0 24px;
+  position: relative;
+}
+.world-lead {
+  font-size: clamp(20px, 4vw, 32px);
+  letter-spacing: 0.15em;
+  color: var(--brown);
+  margin-bottom: 60px;
+  text-align: center;
+}
+.world-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  position: relative;
+}
+.world-grid .img-slot {
+  background: var(--milk-warm);
+  border-radius: 50% 80% 30% 70% / 60% 40% 70% 50%;
+  aspect-ratio: 4/3;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-light);
+  font-size: 13px;
+  overflow: hidden;
+}
+.world-grid .img-slot:nth-child(2) {
+  margin-top: 60px;
+  border-radius: 30% 70% 50% 80% / 70% 50% 60% 40%;
+}
+.world-text {
+  margin-top: -40px;
+  position: relative;
+  z-index: 2;
+  background: rgba(255,249,240,0.9);
+  padding: 40px 32px;
+  margin-left: 10%;
+  margin-right: 5%;
+  border-radius: 40% 60% 50% 70% / 50% 40% 60% 50%;
+}
+.world-text p {
+  font-size: 15px;
+  line-height: 2.2;
+  color: var(--text);
+}
+.world-year {
+  display: inline-block;
+  font-family: 'Dela Gothic One', sans-serif;
+  font-size: 48px;
+  color: var(--honey);
+  opacity: 0.15;
+  margin-right: 8px;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+/* ===== 料理 ===== */
+.food {
+  padding: 0 0 120px;
+  overflow: hidden;
+}
+.food-inner {
+  max-width: 1100px; margin: 0 auto; padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+.food-copy-area { position: relative; }
+.food-gap {
+  font-size: clamp(20px, 4vw, 30px);
+  letter-spacing: 0.12em;
+  line-height: 1.8;
+  color: var(--brown);
+  margin-bottom: 32px;
+}
+.food-desc {
+  font-size: 15px;
+  line-height: 2.2;
+  color: var(--text);
+  margin-bottom: 24px;
+}
+.food-price {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+.food-price-num {
+  font-family: 'Dela Gothic One', sans-serif;
+  font-size: clamp(64px, 10vw, 96px);
+  color: var(--honey);
+  line-height: 1;
+}
+.food-price-unit {
+  font-size: 18px;
+  color: var(--text-light);
+}
+.food-img {
+  background: var(--cream);
+  aspect-ratio: 3/4;
+  border-radius: 60% 40% 50% 70% / 50% 60% 40% 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-light); font-size: 13px;
+  position: relative;
+  right: -30px;
+}
+
+/* ===== 雑貨 DOT PATTERN ===== */
+.zakka {
+  background: var(--milk-warm);
+  padding: 100px 0 120px;
+  position: relative;
+  overflow: hidden;
+}
+.zakka::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle, var(--honey) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: 8px 8px;
+  opacity: 0.08;
+}
+.zakka-inner {
+  max-width: 1000px; margin: 0 auto; padding: 0 24px;
+  position: relative; z-index: 1;
+}
+.zakka-title {
+  font-size: clamp(22px, 4vw, 34px);
+  letter-spacing: 0.12em;
+  color: var(--brown);
+  text-align: center;
+  margin-bottom: 16px;
+}
+.zakka-sub {
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-light);
+  margin-bottom: 60px;
+  letter-spacing: 0.08em;
+}
+.zakka-vertical {
+  writing-mode: vertical-rl;
+  position: absolute;
+  right: 24px; top: 100px;
+  font-family: 'Dela Gothic One', sans-serif;
+  font-size: 20px;
+  letter-spacing: 0.4em;
+  color: var(--honey);
+  opacity: 0.12;
+}
+.zakka-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.zakka-grid .img-slot {
+  background: var(--milk);
+  aspect-ratio: 1;
+  border-radius: 40% 60% 50% 70% / 50% 40% 60% 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-light); font-size: 12px;
+}
+.zakka-grid .img-slot:nth-child(2) {
+  margin-top: 40px;
+  border-radius: 60% 40% 70% 50% / 40% 60% 50% 70%;
+}
+
+/* ===== 夜営業 ===== */
+.night {
+  background: var(--brown-dark);
+  color: var(--cream);
+  padding: 120px 0 140px;
+  position: relative;
+  overflow: hidden;
+}
+.night::before {
+  content: '夜';
+  position: absolute;
+  top: 50%; right: -5%;
+  transform: translateY(-50%);
+  font-family: 'Dela Gothic One', sans-serif;
+  font-size: clamp(200px, 30vw, 500px);
+  color: rgba(255,255,255,0.02);
+  pointer-events: none;
+}
+.night-inner {
+  max-width: 800px; margin: 0 auto; padding: 0 24px;
+  text-align: center;
+  position: relative; z-index: 1;
+}
+.night-catch {
+  font-size: clamp(20px, 4vw, 30px);
+  letter-spacing: 0.15em;
+  line-height: 2;
+  margin-bottom: 40px;
+}
+.night-desc {
+  font-size: 15px;
+  line-height: 2.2;
+  color: rgba(247,237,226,0.8);
+  margin-bottom: 40px;
+}
+.night-time {
+  font-family: 'Dela Gothic One', sans-serif;
+  font-size: clamp(48px, 8vw, 72px);
+  color: var(--honey-light);
+  opacity: 0.6;
+  letter-spacing: 0.05em;
+}
+
+/* ===== 声 ===== */
+.voice {
+  padding: 140px 0 120px;
+  background: var(--milk);
+}
+.voice-inner {
+  max-width: 700px; margin: 0 auto; padding: 0 24px;
+}
+.voice-item {
+  margin-bottom: 80px;
+  position: relative;
+  padding-left: 40px;
+}
+.voice-item::before {
+  content: '\201C';
+  position: absolute;
+  left: 0; top: -20px;
+  font-family: 'Dela Gothic One', sans-serif;
+  font-size: 64px;
+  color: var(--honey);
+  opacity: 0.25;
+  line-height: 1;
+}
+.voice-text {
+  font-size: 16px;
+  line-height: 2.2;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+.voice-attr {
+  font-size: 13px;
+  color: var(--text-light);
+  letter-spacing: 0.08em;
+}
+
+/* ===== アクセス ===== */
+.access {
+  background: var(--cream);
+  padding: 100px 0 120px;
+}
+.access-inner {
+  max-width: 900px; margin: 0 auto; padding: 0 24px;
+}
+.access-title {
+  font-size: clamp(22px, 4vw, 30px);
+  letter-spacing: 0.12em;
+  color: var(--brown);
+  text-align: center;
+  margin-bottom: 60px;
+}
+.access-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+.access-map {
+  width: 100%;
+  aspect-ratio: 4/3;
+  border: none;
+  border-radius: 20px;
+}
+.access-info dt {
+  font-size: 13px;
+  color: var(--text-light);
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
+  margin-top: 24px;
+}
+.access-info dt:first-child { margin-top: 0; }
+.access-info dd {
+  font-size: 16px;
+  color: var(--text);
+  line-height: 1.8;
+}
+.access-ig {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 32px;
+  padding: 12px 24px;
+  background: var(--honey);
+  color: #fff;
+  border-radius: 50px;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+}
+.access-followers {
+  font-size: 13px;
+  color: var(--text-light);
+  margin-top: 12px;
+}
+
+/* ===== CTA ===== */
+.cta {
+  padding: 120px 0;
+  text-align: center;
+  background: var(--milk);
+}
+.cta-catch {
+  font-size: clamp(20px, 4vw, 28px);
+  letter-spacing: 0.15em;
+  color: var(--brown);
+  margin-bottom: 40px;
+  line-height: 2;
+}
+.cta-btn {
+  display: inline-block;
+  padding: 16px 48px;
+  background: var(--honey);
+  color: #fff;
+  border-radius: 50px;
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  font-family: 'Klee One', cursive;
+}
+.cta-tel {
+  margin-top: 24px;
+  font-size: 14px;
+  color: var(--text-light);
+}
+.cta-tel a { color: var(--brown); font-size: 18px; letter-spacing: 0.05em; }
+
+/* ===== FOOTER ===== */
+.footer {
+  padding: 40px 24px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-light);
+  background: var(--cream);
+  letter-spacing: 0.05em;
+}
+
+/* ===== HEX DECORATION ===== */
+.hex-deco {
+  position: absolute;
+  width: 60px; height: 52px;
+  background: var(--honey);
+  opacity: 0.04;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .world-grid { grid-template-columns: 1fr; gap: 16px; }
+  .world-grid .img-slot:nth-child(2) { margin-top: 0; }
+  .world-text { margin-left: 0; margin-right: 0; padding: 32px 24px; }
+  .food-inner { grid-template-columns: 1fr; }
+  .food-img { right: 0; margin-top: 20px; }
+  .zakka-grid { grid-template-columns: 1fr 1fr; }
+  .zakka-grid .img-slot:nth-child(2) { margin-top: 0; }
+  .zakka-vertical { display: none; }
+  .access-grid { grid-template-columns: 1fr; }
+  .section-spacer-lg { padding-top: 160px; }
+  .section-spacer-md { padding-top: 120px; }
+  .section-spacer-sm { padding-top: 100px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">ハチミツボタン</div>
+  <a href="https://www.instagram.com/hachimitubotan/" target="_blank" rel="noopener" class="nav-cta">Instagram</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hex-deco" style="top:15%;left:8%;width:80px;height:70px;"></div>
+  <div class="hex-deco" style="top:60%;right:12%;width:50px;height:44px;opacity:0.06;"></div>
+  <div class="hex-deco" style="bottom:20%;left:20%;width:40px;height:35px;"></div>
+  <h1 class="hero-catch">志免町の路地裏に、<br>絵本みたいなカフェがあるのを<br>知っていますか？</h1>
+  <p class="hero-sub">古民家カフェ＆雑貨 ── 2009年、開店。</p>
+</section>
+
+<!-- 世界観 -->
+<section class="world section-spacer-lg">
+  <div class="world-inner">
+    <p class="world-lead">扉を開けたら、そこは──</p>
+    <div class="world-grid">
+      <div class="img-slot">インテリア写真</div>
+      <div class="img-slot">雑貨ディスプレイ写真</div>
+    </div>
+    <div class="world-text">
+      <p>
+        <span class="world-year">2009</span>年から、この場所で。
+        古い民家を少しずつ手を加えて、おとぎの国みたいな空間をつくりました。
+        壁も、棚も、テーブルも、ぜんぶちょっとだけ不揃い。
+        それが、いいんです。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- 料理 -->
+<section class="food section-spacer-md">
+  <div class="food-inner">
+    <div class="food-copy-area">
+      <h2 class="food-gap">かわいいだけじゃ、<br>ないんです。</h2>
+      <p class="food-desc">
+        店主は和食料理人として修行を積んだ本格派。<br>
+        見た目のかわいさに隠れた、しっかりとした味の骨格。<br>
+        一番人気のスペシャルプレートは、この町でここだけの体験です。
+      </p>
+      <div class="food-price">
+        <span class="food-price-num">1,700</span>
+        <span class="food-price-unit">円（税込）<br>スペシャルプレート</span>
+      </div>
+    </div>
+    <div class="food-img">料理写真</div>
+  </div>
+</section>
+
+<!-- 雑貨 -->
+<section class="zakka section-spacer-md">
+  <div class="zakka-inner">
+    <span class="zakka-vertical">宝探し</span>
+    <h2 class="zakka-title">食べて、見つけて、持ち帰る。</h2>
+    <p class="zakka-sub">カフェだけじゃない、手作り雑貨との出会い</p>
+    <div class="zakka-grid">
+      <div class="img-slot">雑貨写真 1</div>
+      <div class="img-slot">雑貨写真 2</div>
+      <div class="img-slot">雑貨写真 3</div>
+    </div>
+  </div>
+</section>
+
+<!-- 夜営業 -->
+<section class="night section-spacer-lg">
+  <div class="night-inner">
+    <h2 class="night-catch">金曜と週末の夜、<br>このカフェは<br>少しだけ大人になる。</h2>
+    <p class="night-desc">
+      昼間のかわいい空間が、夜にはあたたかい照明に包まれて、<br>
+      もうひとつの顔を見せます。<br>
+      お酒を片手に、ゆっくり過ごす金曜の夜。
+    </p>
+    <div class="night-time">- 21:00</div>
+  </div>
+</section>
+
+<!-- 声 -->
+<section class="voice section-spacer-md">
+  <div class="voice-inner">
+    <div class="voice-item">
+      <p class="voice-text">ドアを開けた瞬間に「わぁ」って声が出ました。友達を連れてきたら、全員同じリアクションでした。</p>
+      <span class="voice-attr">── 30代女性・志免町</span>
+    </div>
+    <div class="voice-item">
+      <p class="voice-text">正直、雰囲気だけのお店かなと思ってました。スペシャルプレートを食べて、考えが変わりました。</p>
+      <span class="voice-attr">── 40代男性・粕屋町</span>
+    </div>
+    <div class="voice-item">
+      <p class="voice-text">雑貨コーナーで見つけたブローチ、もう3年つけてます。カフェに来るたびに何か探しちゃう。</p>
+      <span class="voice-attr">── 30代女性・福岡市東区</span>
+    </div>
+  </div>
+</section>
+
+<!-- アクセス -->
+<section class="access">
+  <div class="access-inner">
+    <h2 class="access-title">お店のこと</h2>
+    <div class="access-grid">
+      <iframe class="access-map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3323.5!2d130.48!3d33.58!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2z44OP44OB44Of44OE44Oc44K_44Oz!5e0!3m2!1sja!2sjp!4v1" allowfullscreen loading="lazy"></iframe>
+      <div>
+        <dl class="access-info">
+          <dt>住所</dt>
+          <dd>福岡県糟屋郡志免町別府1-25-11</dd>
+          <dt>電話</dt>
+          <dd><a href="tel:08087058880">080-8705-8880</a></dd>
+          <dt>営業時間</dt>
+          <dd>
+            月・火 ── 11:30〜16:00<br>
+            金・土・日 ── 11:30〜21:00
+          </dd>
+          <dt>定休日</dt>
+          <dd>水曜・木曜</dd>
+        </dl>
+        <a href="https://www.instagram.com/hachimitubotan/" target="_blank" rel="noopener" class="access-ig">@hachimitubotan</a>
+        <p class="access-followers">3,526人がフォロー中</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <p class="cta-catch">絵本の続きは、Instagramで。</p>
+  <a href="https://www.instagram.com/hachimitubotan/" target="_blank" rel="noopener" class="cta-btn">Instagramを見る</a>
+  <p class="cta-tel">お電話でのお問合せ <a href="tel:08087058880">080-8705-8880</a></p>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  &copy; ハチミツボタン. All rights reserved.
+</footer>
+
+</body>
+</html>
